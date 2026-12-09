@@ -1,0 +1,25 @@
+/* Paleta visual por elemento */
+.tema-fogo   { --cor-tema: #e8472b; --cor-tema-clara: #ffd9d0; --fundo-pagina: #ffe3dc; }
+.tema-agua   { --cor-tema: #1e88e5; --cor-tema-clara: #cfe8ff; --fundo-pagina: #dff0ff; }
+.tema-planta { --cor-tema: #2e9e4f; --cor-tema-clara: #d4f3dc; --fundo-pagina: #e2f6e6; }
+.tema-terra  { --cor-tema: #b5651d; --cor-tema-clara: #f2dcc3; --fundo-pagina: #f6e8d6; }
+
+/* Cores dos badges por tipo (a classe vem da API) */
+.badge.fire     { background: #e8472b; }
+.badge.water    { background: #1e88e5; }
+.badge.grass    { background: #2e9e4f; }
+.badge.ground   { background: #b5651d; }
+.badge.normal   { background: #8a8a78; }
+.badge.flying   { background: #7a8fe0; }
+.badge.poison   { background: #9a3fb0; }
+.badge.bug      { background: #8da31a; }
+.badge.rock     { background: #a38f3c; }
+.badge.ghost    { background: #5d4a87; }
+.badge.steel    { background: #7d8fa3; }
+.badge.electric { background: #e0a800; color: #222; }
+.badge.psychic  { background: #e0508a; }
+.badge.ice      { background: #4fc3d9; }
+.badge.dragon   { background: #5b3fd0; }
+.badge.dark     { background: #4a3a33; }
+.badge.fairy    { background: #e58fb5; }
+.badge.fighting { background: #b3261e; }

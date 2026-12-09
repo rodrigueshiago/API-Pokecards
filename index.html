@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal PokéAPI: cartas de Pokémon por tipo elemental, consumindo a PokéAPI.">
+  <title>Avengeres do DS PokéAPI | Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <a href="index.html" class="cabecalho__logo">
+      <img src="img/logo.png" alt="Logo Avengeres do DS PokéAPI">
+    </a>
+    <nav class="menu" aria-label="Navegação principal">
+      <ul class="menu__lista">
+        <li><a class="menu__link menu__link--ativo" href="index.html">Início</a></li>
+        <li><a class="menu__link" href="index.html#sobre">Sobre</a></li>
+        <li><a class="menu__link" href="index.html#elementais">Elementais</a></li>
+        <li><a class="menu__link" href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <section class="boas-vindas">
+      <h1>Bem Vindo ao</h1>
+      <img class="boas-vindas__logo" src="img/logo.png" alt="Logo Avengeres do DS PokéAPI">
+      <p class="boas-vindas__texto">
+        Uma API que apresenta cartas de Pokémon para aprofundar o seu conhecimento sobre este universo.
+      </p>
+    </section>
+
+    <section class="painel" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="painel__caixa">
+        <h2 id="titulo-sobre">Saiba mais sobre o projeto:</h2>
+        <ul class="painel__botoes">
+          <li><a class="botao-amarelo" href="#sobre-portal">Sobre o Portal e a PokéAPI</a></li>
+          <li><a class="botao-amarelo" href="equipe.html">Conheça a equipe</a></li>
+          <li><a class="botao-amarelo" href="#elementais">Explorar tipos elementais</a></li>
+        </ul>
+      </div>
+
+      <article class="sobre-texto" id="sobre-portal">
+        <h2>Sobre o Portal e a PokéAPI</h2>
+        <p>
+          O <strong>Avengeres do DS - PokéAPI</strong> é um portal web multipáginas que consome a
+          <strong>PokéAPI</strong>, uma API REST pública, em formato JSON, com CORS liberado e sem chaves secretas.
+          Os dados dos Pokémon são exibidos como cartas colecionáveis, organizadas por tipo elemental.
+        </p>
+        <p>Tecnologias empregadas: HTML5 semântico, CSS3 (Flexbox) e JavaScript ES6 assíncrono (Fetch API).</p>
+      </article>
+
+      <section class="elementais" id="elementais" aria-labelledby="titulo-elementais">
+        <h2 id="titulo-elementais">Elementais</h2>
+        <ul class="elementais__lista">
+          <li>
+            <a class="carta-energia" href="pages/fogo.html">
+              <figure>
+                <img src="img/fogo.png" alt="Carta de energia do tipo Fogo">
+                <figcaption>Fogo</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
+            <a class="carta-energia" href="pages/agua.html">
+              <figure>
+                <img src="img/agua.png" alt="Carta de energia do tipo Água">
+                <figcaption>Água</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
+            <a class="carta-energia" href="pages/planta.html">
+              <figure>
+                <img src="img/planta.png" alt="Carta de energia do tipo Planta">
+                <figcaption>Planta</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
+            <a class="carta-energia" href="pages/terra.html">
+              <figure>
+                <img src="img/terra.png" alt="Carta de energia do tipo Terra">
+                <figcaption>Terra</figcaption>
+              </figure>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 Avengeres do DS - PokéAPI. Projeto Integrador, Curso Técnico em Desenvolvimento de Sistemas. Dados: <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>.</p>
+  </footer>
+</body>
+</html>

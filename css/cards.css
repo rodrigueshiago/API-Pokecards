@@ -1,0 +1,124 @@
+/* ===== Subnavegação entre tipos ===== */
+.subnav ul { display: flex; flex-wrap: wrap; gap: 12px; }
+.subnav__link {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--azul-acinzentado);
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s;
+}
+.subnav__link:hover,
+.subnav__link--ativo { background: var(--cor-tema, var(--amarelo-destaque)); color: #fff; }
+
+/* ===== Grade responsiva (Flexbox): 3 / 2 / 1 colunas ===== */
+.grade-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  background: var(--azul-acinzentado);
+  border-radius: 30px;
+  padding: 24px;
+  min-height: 200px;
+}
+
+/* ===== Carta TCG ===== */
+.tcg-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--amarelo-suave);
+  border: 10px solid var(--cor-tema, var(--amarelo-destaque));
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .25);
+  transition: transform .25s, box-shadow .25s;
+}
+.tcg-card:hover { transform: translateY(-6px) rotate(-.5deg); box-shadow: 0 12px 22px rgba(0, 0, 0, .35); }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #fff, var(--cor-tema-clara, #eee));
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+.card-header h3 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .5px; overflow-wrap: anywhere; }
+.card-header .card-id { font-weight: 800; color: var(--cor-tema, #555); }
+
+.card-img {
+  background: radial-gradient(circle, #fff 0%, var(--cor-tema-clara, #ddd) 100%);
+  border: 4px solid #d9b93a;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+.card-img img { width: 100%; max-width: 220px; aspect-ratio: 1; object-fit: contain; }
+
+.card-types { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.badge {
+  padding: 3px 14px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #777;
+}
+
+.card-info { text-align: center; font-weight: 500; }
+
+/* Barra de HP */
+.card-stat { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9rem; }
+.card-stat__barra { flex: 1; height: 12px; background: #ddd; border-radius: 999px; overflow: hidden; }
+.card-stat__preenchimento { height: 100%; background: linear-gradient(90deg, #e63946, #ffb703); border-radius: 999px; }
+
+/* ===== Estados: loading e erro ===== */
+.loading, .erro {
+  width: 100%;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  padding: 40px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.loading::before {
+  content: "";
+  width: 48px;
+  height: 48px;
+  border: 6px solid var(--amarelo-suave);
+  border-top-color: var(--cor-tema, #333);
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}
+.erro { color: #8b1a1a; }
+.erro button {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--amarelo-destaque);
+  cursor: pointer;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ===== Responsividade ===== */
+@media (max-width: 1024px) {
+  .tcg-card { flex-basis: calc((100% - 24px) / 2); }
+}
+@media (max-width: 640px) {
+  .grade-cards { padding: 14px; }
+  .tcg-card { flex-basis: 100%; max-width: 380px; }
+}
