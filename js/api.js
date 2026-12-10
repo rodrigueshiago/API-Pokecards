@@ -12,6 +12,7 @@ function converterMedida(valor) {
   return (valor / 10).toFixed(1);
 }
 
+// Faz uma busca na internet, pega os dados em JSON e devolve os dados já prontos para usar (em Java Script).
 async function buscarJSON(url) {
   const resposta = await fetch(url);
   if (!resposta.ok) {
@@ -20,6 +21,9 @@ async function buscarJSON(url) {
   return resposta.json();
 }
 
+//====================================card==============================================//
+
+//montar o card do pokemon
 function montarCard(p) {
   const arte =
     p.sprites.other["official-artwork"].front_default ||
@@ -30,13 +34,16 @@ function montarCard(p) {
   const peso = converterMedida(p.weight);
   const nome = normalizarNome(p.name);
 
+  //barra de vida
   const hp = p.stats.find((s) => s.stat.name === "hp")?.base_stat ?? 0;
   const percentualHp = Math.min((hp / 255) * 100, 100);
 
+  //denomina o tipo de pokemon (fogo, água, planta, etc) e conecta com a classe CSS para colocar a cor baseado no tipo
   const badges = p.types
     .map((t) => `<span class="badge ${t.type.name}">${t.type.name}</span>`)
     .join("");
 
+  //monta o card com as informações do pokemon (estilo HTML)
   return `
     <article class="tcg-card">
       <header class="card-header">
@@ -57,24 +64,30 @@ function montarCard(p) {
     </article>`;
 }
 
+//buca os dados do tipo de pokemon e coloca na devida pagina, em caso de erro, mostra mensagem e botão para tentar novamente
 async function carregarCardsPorTipo(tipo, idContainer) {
   const container = document.getElementById(idContainer);
   if (!container) return;
 
+
+  // tela de carregamento enquanto busca os dados da API
   container.setAttribute("aria-busy", "true");
   container.innerHTML = '<div class="loading">Invocando cartas elementais...</div>';
 
   try {
+    // busca os dados do tipo de pokemon e pega apenas os primeiros 6 pokemons
     const dadosTipo = await buscarJSON(`${URL_BASE}/type/${tipo}`);
     const primeiros = dadosTipo.pokemon.slice(0, QTD_CARDS);
 
-    // Requisições paralelas dos 6 Pokémon
+    // espera todas as buscas de pokemons serem resolvidas antes de montar os cards
     const pokemons = await Promise.all(
       primeiros.map((item) => buscarJSON(item.pokemon.url))
     );
 
+    // monta os cards e coloca na tela
     container.innerHTML = pokemons.map(montarCard).join("");
   } catch (erro) {
+    // em caso de erro, mostra mensagem e botão para tentar novamente
     console.error("Falha ao carregar cartas:", erro);
     container.innerHTML = `
       <div class="erro">
@@ -89,7 +102,7 @@ async function carregarCardsPorTipo(tipo, idContainer) {
   }
 }
 
-// Inicialização: o tipo vem do atributo data-tipo do <body>
+// Carrega os cards de um tipo específico de pokemon quando a página é carregada
 document.addEventListener("DOMContentLoaded", () => {
   const tipo = document.body.dataset.tipo;
   if (tipo) carregarCardsPorTipo(tipo, "cards");
