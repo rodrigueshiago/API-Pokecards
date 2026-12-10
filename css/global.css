@@ -171,12 +171,13 @@ h2 { font-weight: 800; }
 .equipe {
   background: var(--azul-acinzentado);
   border-radius: 30px;
-  padding: 20px;
+  padding: 20px clamp(20px, 12%, 180px); /* Aumenta o espaçamento só nas laterais */
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 20px;
 }
+
 .membro {
   flex: 1 1 220px;
   max-width: 260px;
