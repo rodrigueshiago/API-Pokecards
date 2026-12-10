@@ -1,6 +1,17 @@
 // js/api.js: consumo assíncrono da PokéAPI por tipo elemental (Fetch + Promise.all)
 const URL_BASE = "https://pokeapi.co/api/v2";
 const QTD_CARDS = 6;
+const TEMPO_MIN_LOADING = 2500;
+
+// controle de paginação e estado do botão "carregar mais"
+let listaPokemons = [];
+let proximoIndice = 0;
+let carregando = false;
+
+// pausa a execução pelo tempo determinado (ms)
+function esperar(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 // RN: nomes sempre em maiúsculas
 function normalizarNome(nome) {
@@ -64,33 +75,91 @@ function montarCard(p) {
     </article>`;
 }
 
-//buca os dados do tipo de pokemon e coloca na devida pagina, em caso de erro, mostra mensagem e botão para tentar novamente
+//====================================paginação=========================================//
+
+// busca os próximos 6 pokemons da lista e atualiza o índice
+async function buscarProximoLote() {
+  const lote = listaPokemons.slice(proximoIndice, proximoIndice + QTD_CARDS);
+
+  const pokemons = await Promise.all(
+    lote.map((item) => buscarJSON(item.pokemon.url))
+  );
+
+  proximoIndice += lote.length;
+  return pokemons;
+}
+
+// adiciona os novos cards no final do container sem apagar os anteriores
+function adicionarCards(container, pokemons) {
+  if (pokemons.length === 0) return;
+
+  container.insertAdjacentHTML("beforeend", pokemons.map(montarCard).join(""));
+
+  // aplica atraso na animação de entrada de cada carta nova
+  const novas = Array.from(container.children).slice(-pokemons.length);
+  novas.forEach((carta, i) => {
+    carta.style.animationDelay = `${0.05 + i * 0.1}s`;
+  });
+}
+
+// atualiza o texto, visibilidade e contador do botão "carregar mais"
+function atualizarBotao() {
+  const botao = document.getElementById("btn-carregar-mais");
+  const status = document.getElementById("status-carregar");
+  if (!botao || !status) return;
+
+  const total = listaPokemons.length;
+  const restantes = total - proximoIndice;
+  status.classList.remove("carregar-mais__status--erro");
+
+  if (restantes <= 0) {
+    botao.hidden = true;
+    status.textContent = `Fim da lista: todos os ${total} Pokémon deste tipo já foram exibidos.`;
+    return;
+  }
+
+  botao.hidden = false;
+  botao.disabled = false;
+  botao.textContent = `Carregar mais ${Math.min(QTD_CARDS, restantes)} Pokémon`;
+  status.textContent = `Mostrando ${proximoIndice} de ${total} Pokémon`;
+}
+
+//====================================carregamento======================================//
+
+//busca os dados do tipo de pokemon e coloca na devida pagina, em caso de erro, mostra mensagem e botão para tentar novamente
 async function carregarCardsPorTipo(tipo, idContainer) {
   const container = document.getElementById(idContainer);
+  const botao = document.getElementById("btn-carregar-mais");
   if (!container) return;
 
+  // reseta o controle da lista
+  listaPokemons = [];
+  proximoIndice = 0;
 
   // tela de carregamento enquanto busca os dados da API
   container.setAttribute("aria-busy", "true");
   container.innerHTML = '<div class="loading">Invocando cartas elementais...</div>';
+  if (botao) botao.disabled = true;
 
   try {
-    // busca os dados do tipo de pokemon e pega apenas os primeiros 6 pokemons
-    const dadosTipo = await buscarJSON(`${URL_BASE}/type/${tipo}`);
-    const primeiros = dadosTipo.pokemon.slice(0, QTD_CARDS);
+    // busca os dados do tipo respeitando o tempo mínimo da tela de loading
+    const [dadosTipo] = await Promise.all([
+      buscarJSON(`${URL_BASE}/type/${tipo}`),
+      esperar(TEMPO_MIN_LOADING)
+    ]);
 
-    // espera todas as buscas de pokemons serem resolvidas antes de montar os cards
-    const pokemons = await Promise.all(
-      primeiros.map((item) => buscarJSON(item.pokemon.url))
-    );
+    listaPokemons = dadosTipo.pokemon;
+    const pokemons = await buscarProximoLote();
 
     // monta os cards e coloca na tela
-    container.innerHTML = pokemons.map(montarCard).join("");
+    container.innerHTML = "";
+    adicionarCards(container, pokemons);
+    atualizarBotao();
   } catch (erro) {
     // em caso de erro, mostra mensagem e botão para tentar novamente
     console.error("Falha ao carregar cartas:", erro);
     container.innerHTML = `
-      <div class="erro">
+      <div class="erro" role="alert">
         <p>Falha ao conectar com os servidores da PokéAPI.</p>
         <button type="button" id="btn-tentar-novamente">Tentar novamente</button>
       </div>`;
@@ -102,8 +171,46 @@ async function carregarCardsPorTipo(tipo, idContainer) {
   }
 }
 
+// busca mais 6 pokemons ao clicar no botão "carregar mais"
+async function carregarMais() {
+  if (carregando || proximoIndice >= listaPokemons.length) return;
+
+  const container = document.getElementById("cards");
+  const botao = document.getElementById("btn-carregar-mais");
+  const status = document.getElementById("status-carregar");
+
+  carregando = true;
+  botao.disabled = true;
+  botao.classList.add("carregando");
+  botao.textContent = "Carregando...";
+  status.textContent = "";
+  status.classList.remove("carregar-mais__status--erro");
+  container.setAttribute("aria-busy", "true");
+
+  try {
+    const pokemons = await buscarProximoLote();
+    adicionarCards(container, pokemons);
+    atualizarBotao();
+  } catch (erro) {
+    console.error("Falha ao carregar mais cartas:", erro);
+    status.textContent = "Não foi possível carregar mais Pokémon. Verifique sua conexão e tente novamente.";
+    status.classList.add("carregar-mais__status--erro");
+    botao.disabled = false;
+    botao.textContent = "Tentar novamente";
+  } finally {
+    carregando = false;
+    botao.classList.remove("carregando");
+    container.setAttribute("aria-busy", "false");
+  }
+}
+
 // Carrega os cards de um tipo específico de pokemon quando a página é carregada
 document.addEventListener("DOMContentLoaded", () => {
   const tipo = document.body.dataset.tipo;
-  if (tipo) carregarCardsPorTipo(tipo, "cards");
+  if (!tipo) return;
+
+  carregarCardsPorTipo(tipo, "cards");
+
+  const botao = document.getElementById("btn-carregar-mais");
+  if (botao) botao.addEventListener("click", carregarMais);
 });

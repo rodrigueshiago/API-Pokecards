@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +13,7 @@
   <link rel="stylesheet" href="../css/cards.css">
   <link rel="stylesheet" href="../css/temas.css">
 </head>
+
 <body class="tema-planta" data-tipo="grass">
   <header class="cabecalho">
     <a href="../index.html" class="cabecalho__logo">
@@ -39,14 +41,23 @@
         </ul>
       </nav>
       <section id="cards" class="grade-cards" aria-live="polite" aria-busy="true"></section>
+      
+      <div class="carregar-mais">
+        <button type="button" id="btn-carregar-mais" class="carregar-mais__botao" disabled>
+          Carregar mais Pokémon
+        </button>
+        <p id="status-carregar" class="carregar-mais__status" aria-live="polite"></p>
+      
+      </div>
     </section>
   </main>
 
   <footer class="rodape">
-    <p>&copy; 2026 Avengers do DS - PokéAPI. Dados: <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>.</p>
+    <p>&copy; 2026 Avengers do DS - PokéAPI. Dados: <a href="https://pokeapi.co" target="_blank"
+        rel="noopener">PokéAPI</a>.</p>
   </footer>
 
   <script src="../js/api.js" defer></script>
 </body>
-</html>
 
+</html>

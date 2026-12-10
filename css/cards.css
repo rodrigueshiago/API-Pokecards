@@ -120,6 +120,55 @@
 }
 @keyframes girar { to { transform: rotate(360deg); } }
 
+/* ===== Botão "Carregar mais" ===== */
+.carregar-mais {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.carregar-mais__botao {
+  font: inherit;                 /* usa a mesma fonte do site */
+  font-size: 1.2rem;
+  font-weight: 800;
+  padding: 12px 32px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cor-tema, var(--amarelo-destaque)); /* cor do tema da página */
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform .2s, filter .2s, opacity .2s;
+}
+.carregar-mais__botao[hidden] { display: none; } /* garante que "hidden" esconda o botão */
+.carregar-mais__botao:hover:not(:disabled),
+.carregar-mais__botao:focus-visible { transform: translateY(-2px); filter: brightness(1.1); }
+.carregar-mais__botao:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Mini spinner dentro do botão enquanto carrega (usa o @keyframes girar) */
+.carregar-mais__botao.carregando::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 3px solid rgba(255, 255, 255, .4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: girar .8s linear infinite;
+}
+
+/* Texto embaixo do botão: contador ou mensagem de erro */
+.carregar-mais__status { font-weight: 700; text-align: center; min-height: 1.5em; }
+.carregar-mais__status--erro { color: #8b1a1a; }
+
+@media (max-width: 640px) {
+  .carregar-mais__botao { width: 100%; font-size: 1rem; padding: 10px 16px; justify-content: center; }
+  .carregar-mais__status { font-size: .85rem; }
+}
+
 /* ===== Responsividade ===== */
 
 /* Tablet: 2 cartas por linha */
