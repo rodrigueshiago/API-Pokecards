@@ -14,7 +14,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  scroll-padding-top: 84px; /* altura do cabeçalho fixo */
 }
 
 body {
@@ -31,7 +31,7 @@ img { max-width: 100%; display: block; }
 ul { list-style: none; }
 a { color: inherit; }
 
-/* ===== Cabeçalho e navegação ===== */
+/* ===== Cabeçalho fixo e navegação ===== */
 .cabecalho {
   position: sticky;
   top: 0;
@@ -41,21 +41,22 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 8px 40px;
+  gap: 8px 12px;
+  padding: 6px 40px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
 }
-.cabecalho__logo img { height: 80px; width: auto; }
+.cabecalho__logo img { height: 56px; width: auto; }
 
-.menu__lista { display: flex; flex-wrap: wrap; gap: 16px; }
+.menu__lista { display: flex; flex-wrap: wrap; gap: 10px; }
 .menu__link {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 150px;
-  padding: 12px 20px;
+  min-width: 110px;
+  padding: 8px 16px;
+  font-size: .95rem;
   background: var(--azul-acinzentado);
-  border-radius: 14px;
+  border-radius: 12px;
   font-weight: 700;
   text-decoration: none;
   transition: background .2s, transform .2s;
@@ -161,7 +162,7 @@ h2 { font-weight: 800; }
 .carta-energia img {
   width: 210px;
   height: auto;
-  border-radius: 10px;
+  border-radius: 15px;
 }
 .carta-energia figcaption { font-weight: 800; font-size: 1.4rem; }
 
@@ -209,9 +210,57 @@ h2 { font-weight: 800; }
 }
 
 /* ===== Responsividade ===== */
+
+/* Tablet */
 @media (max-width: 768px) {
-  .cabecalho { padding: 8px 16px; justify-content: center; }
-  .menu__link { min-width: 120px; padding: 10px 14px; }
-  .painel { padding: 20px 16px 28px; }
+  html { scroll-padding-top: 76px; }
+
+  .cabecalho { padding: 6px 16px; }
+  .cabecalho__logo img { height: 44px; }
+  .menu__lista { gap: 8px; }
+  .menu__link { min-width: 0; padding: 7px 12px; font-size: .9rem; }
+
+  .conteudo { padding: 16px 12px 28px; }
+  .painel { padding: 20px 16px 28px; gap: 20px; }
   .painel__caixa { padding: 20px; }
+  .equipe { padding: 14px; gap: 14px; }
+}
+
+/* Celular */
+@media (max-width: 560px) {
+  html { scroll-padding-top: 92px; }
+
+  /* Cabeçalho: logo pequena em cima, menu em uma linha só embaixo */
+  .cabecalho { justify-content: center; padding: 4px 8px 6px; gap: 4px; }
+  .cabecalho__logo img { height: 32px; }
+  .menu { width: 100%; }
+  .menu__lista { flex-wrap: nowrap; gap: 6px; }
+  .menu__lista li { flex: 1; }
+  .menu__link { padding: 6px 2px; font-size: .75rem; border-radius: 10px; }
+
+  .conteudo { padding: 12px 8px 24px; }
+  .boas-vindas { gap: 10px; margin-bottom: 20px; }
+  .painel { padding: 14px 10px 20px; }
+  .painel__caixa { padding: 14px; border-radius: 20px; }
+  .painel__caixa h2 { font-size: 1.15rem; }
+  .painel__botoes li { flex: 1 1 100%; }
+  .botao-amarelo { width: 100%; min-width: 0; font-size: 1rem; padding: 10px 14px; }
+  .botao-amarelo--pequeno { width: auto; font-size: .85rem; padding: 6px 14px; }
+  .sobre-texto { padding: 16px; }
+
+  /* Elementais da home: 2 por linha (grade 2x2) */
+  .elementais__lista { gap: 14px; }
+  .elementais__lista li { flex: 0 0 calc((100% - 14px) / 2); }
+  .carta-energia img { width: 100%; }
+  .carta-energia figcaption { font-size: 1.1rem; }
+
+  /* Equipe: 2 por linha */
+  .equipe { padding: 10px; gap: 10px; border-radius: 20px; }
+  .membro { flex: 0 0 calc((100% - 10px) / 2); max-width: none; padding: 14px 8px; }
+  .membro__foto { width: 96px; height: 96px; border-width: 4px; }
+  .membro__nome { font-size: 1.1rem; }
+  .membro__papel { font-size: .8rem; }
+  .membro__descricao { font-size: .78rem; }
+
+  .rodape { font-size: .8rem; padding: 12px; }
 }
